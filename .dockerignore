@@ -1,0 +1,12 @@
+# Prevent unnecessary files from entering the Docker build context
+node_modules
+dist
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.env
+.env.local
+.git
+.gitignore
+Dockerfile
+docker-compose.yml

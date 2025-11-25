@@ -1,0 +1,41 @@
+{
+  "name": "gcli2api-node",
+  "version": "1.0.0",
+  "description": "Gemini CLI request forwarder with multi-account OAuth and proxy controls.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "gemini",
+    "oauth",
+    "proxy"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@fastify/static": "^8.3.0",
+    "@google/genai": "^1.29.1",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.2",
+    "fastify-plugin": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "pg": "^8.16.3",
+    "pino": "^10.1.0",
+    "proxy-agent": "^6.5.0",
+    "undici": "^7.16.0",
+    "uuid": "^13.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "pino-pretty": "^13.1.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

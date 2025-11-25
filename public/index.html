@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCli2API 管理台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <h1>GCli2API 管理台</h1>
+          <div class="tabs" role="tablist">
+            <button class="tab-button active" data-tab-target="accounts" type="button">
+              账号管理
+            </button>
+            <button class="tab-button" data-tab-target="stats" type="button">请求统计</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="messageContainer"></div>
+
+      <div class="tab-panel" data-tab-panel="accounts">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>创建账户</h2>
+              <div class="subtitle">配置新的 OAuth 账户或导入已授权凭据</div>
+            </div>
+            <div class="header-actions">
+              <button id="globalImportBtn" class="btn-primary">导入 JSON</button>
+              <button id="refreshBtn" class="btn-ghost">立即刷新</button>
+            </div>
+          </div>
+          <form id="createAccountForm" class="form-grid">
+            <div class="input-field">
+              <label for="labelInput">账户标签</label>
+              <input id="labelInput" name="label" placeholder="例如 main-production" required />
+            </div>
+            <div class="input-field">
+              <label for="proxyInput">代理设置（可选）</label>
+              <input
+                id="proxyInput"
+                name="proxy"
+                placeholder="http://127.0.0.1:7890 或 socks5://user:pass@host:port"
+              />
+            </div>
+            <div class="input-field" style="align-self: end">
+              <button type="submit" class="btn-primary">创建账户</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>模型分组</h2>
+              <div class="subtitle">将模型按用途分组，并为账号指定可用范围</div>
+            </div>
+            <div class="header-actions">
+              <button id="refreshGroupsBtn" class="btn-ghost" type="button">刷新分组</button>
+            </div>
+          </div>
+          <form id="modelGroupForm" class="form-grid model-group-form">
+            <div class="input-field">
+              <label for="groupNameInput">分组名称</label>
+              <input id="groupNameInput" name="name" placeholder="例如 high-priority" required />
+            </div>
+            <div class="input-field">
+              <label>模型列表</label>
+              <div class="model-select" data-model-selector data-input-ref="create"></div>
+              <input type="hidden" data-model-input="create" value="" />
+            </div>
+            <div class="input-field">
+              <label for="groupDescInput">描述（可选）</label>
+              <input id="groupDescInput" name="description" placeholder="备注信息，帮助记忆用途" />
+            </div>
+            <div class="input-field" style="align-self: end">
+              <button type="submit" class="btn-primary">创建分组</button>
+            </div>
+          </form>
+          <div id="modelGroupEmpty" class="message info">暂无模型分组，请先创建或导入。</div>
+          <div id="modelGroupList" class="model-group-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>账户列表</h2>
+              <div class="subtitle" id="accountCount">0 个账户</div>
+            </div>
+          </div>
+          <div id="accountsList" class="accounts-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>使用说明</h2>
+          <div class="steps">
+            <div class="step">
+              通过创建或导入账户，填写必需的代理，完成对应账户的 OAuth 授权流程。
+            </div>
+            <div class="step">
+              授权完成后，可以随时重新开始授权、导入/导出 JSON 凭据，或设置项目 / 等级信息。
+            </div>
+            <div class="step">
+              完成后服务会自动写入 Google Cloud 项目与 Tier 信息，账户即可用于 `/raw/models/{model}` 接口。
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="stats" hidden>
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>请求统计</h2>
+              <div class="subtitle" id="statsUpdatedAt">尚未加载</div>
+            </div>
+            <div class="header-actions">
+              <button id="statsRefreshBtn" class="btn-ghost">刷新统计</button>
+            </div>
+          </div>
+          <div id="statsContent">
+            <div id="statsEmptyState" class="message info">暂无可用的请求记录</div>
+            <div id="statsSummary" class="stats-summary" hidden></div>
+            <div id="statsGrid" class="stats-grid" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="busyOverlay">
+      <div class="busy-box">
+        <div class="spinner"></div>
+        <div data-text>处理中，请稍候</div>
+      </div>
+    </div>
+    <script src="state.js" type="module"></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
